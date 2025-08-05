@@ -1,0 +1,35 @@
+﻿@model IEnumerable<CLINICAG1001.Models.Clinic>
+
+@{
+    ViewData["Title"] = "قائمة العيادات";
+}
+
+<h2 class="text-center mb-4">قائمة العيادات</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>الرقم</th>
+            <th>اسم العيادة</th>
+            <th>الوصف</th>
+            <th>الحالة</th>
+            <th>التحكم</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var clinic in Model)
+        {
+            <tr>
+                <td>@clinic.Clinic_Id</td>
+                <td>@clinic.Clinic_Name</td>
+                <td>@clinic.Description</td>
+                <td>
+                    @(clinic.IsActive ? "نشطة" : "غير نشطة")
+                </td>
+                <td>
+                    <a class="btn btn-info btn-sm" href="/Home/ClinicDetails/@clinic.Clinic_Id">تفاصيل</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

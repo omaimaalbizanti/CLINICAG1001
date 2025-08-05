@@ -1,0 +1,45 @@
+﻿@model CLINICAG1001.Models.Clinic
+
+@{
+    ViewData["Title"] = "تفاصيل العيادة";
+}
+
+<h2 class="text-center mb-4">تفاصيل العيادة</h2>
+
+<div class="card shadow p-4 mb-4">
+    <dl class="row">
+        <dt class="col-sm-3">اسم العيادة:</dt>
+        <dd class="col-sm-9">@Model.Clinic_Name</dd>
+
+        <dt class="col-sm-3">الوصف:</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+
+        <dt class="col-sm-3">الحالة:</dt>
+        <dd class="col-sm-9">
+            @(Model.IsActive ? "نشطة" : "غير نشطة")
+        </dd>
+    </dl>
+</div>
+
+@if (Model.Doctors?.Any() == true)
+{
+    <h4>الأطباء:</h4>
+    <ul>
+        @foreach (var doctor in Model.Doctors)
+        {
+            <li>@doctor.Doctor_Name</li> <!-- تم تعديل السطر هنا -->
+        }
+    </ul>
+}
+
+@if (Model.Appointments?.Any() == true)
+{
+    <h4>عدد المواعيد:</h4>
+    <p>@Model.Appointments.Count()</p>
+}
+
+@if (Model.MedicalReports?.Any() == true)
+{
+    <h4>عدد التقارير الطبية:</h4>
+    <p>@Model.MedicalReports.Count()</p>
+}
